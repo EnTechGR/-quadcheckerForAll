@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -30,7 +31,7 @@ func main() {
 		}
 	}
 
-	fmt.Printf("x=%d and y=%d\n", cols, rows)
+	// fmt.Printf("x=%d and y=%d\n", cols, rows)
 
 	// Execute quads and capture their outputs
 	quads := []string{"quadA", "quadB", "quadC", "quadD", "quadE"}
@@ -58,7 +59,8 @@ func findMatches(pipedInput string, quadOutputs map[string]string, x, y int) str
 		}
 	}
 	if !found {
-		return fmt.Sprintf("[%s] [%d] [%d]", "self", x, y)
+		return "Not a quad function"
 	}
+	sort.Strings(matches) // Sort the matches by quad name
 	return strings.Join(matches, " || ")
 }
