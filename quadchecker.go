@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"strconv"
 	"strings"
 )
 
@@ -36,7 +37,7 @@ func main() {
 	quadOutputs := make(map[string]string)
 
 	for _, quad := range quads {
-		output, err := exec.Command("./"+quad, "1", "1").Output() // Assuming "1 1" as arguments for simplicity
+		output, err := exec.Command("./"+quad, strconv.Itoa(cols), strconv.Itoa(rows)).Output()
 		if err != nil {
 			fmt.Printf("Error running %s: %v\n", quad, err)
 			continue
@@ -44,22 +45,20 @@ func main() {
 		quadOutputs[quad] = string(output)
 	}
 
-	// Compare piped input with quad outputs
-	// matches := findMatches(pipedInputStr, quadOutputs)
-
-	// Print matches
-	// for _, match := range matches {
-	// 	fmt.Println(match)
-	// }
 	fmt.Println(findMatches(pipedInputStr, quadOutputs, cols, rows))
 }
 
 func findMatches(pipedInput string, quadOutputs map[string]string, x, y int) string {
 	var matches []string
+	found := false
 	for quad, output := range quadOutputs {
 		if pipedInput == output {
 			matches = append(matches, fmt.Sprintf("[%s] [%d] [%d]", quad, x, y))
+			found = true
 		}
+	}
+	if !found {
+		return fmt.Sprintf("[%s] [%d] [%d]", "self", x, y)
 	}
 	return strings.Join(matches, " || ")
 }
